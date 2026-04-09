@@ -1,0 +1,1 @@
+ C:\\Users\\ekatm\\AndroidStudioProjects\\cook_book\\.dart_tool\\flutter_build\\24781b48f9cba9ff252407b7aceb1e5f\\native_assets.json: 
