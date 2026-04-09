@@ -55,7 +55,7 @@ flutter run
 
 #### Настройка базы данных Supabase
 Таблица recipes
-sql
+
 CREATE TABLE recipes (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   title TEXT NOT NULL,
