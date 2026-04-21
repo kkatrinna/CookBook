@@ -28,10 +28,10 @@ class SupabaseService {
         password: password,
         data: {'display_name': displayName},
       );
-      print('✅ SignUp successful for: $email');
+      print(' SignUp successful for: $email');
       return response.user;
     } catch (e) {
-      print('❌ SignUp error: $e');
+      print(' SignUp error: $e');
       _showError('Ошибка регистрации: $e');
       return null;
     }
@@ -43,10 +43,10 @@ class SupabaseService {
         email: email,
         password: password,
       );
-      print('✅ SignIn successful for: $email');
+      print(' SignIn successful for: $email');
       return response.user;
     } catch (e) {
-      print('❌ SignIn error: $e');
+      print(' SignIn error: $e');
       _showError('Ошибка входа: $e');
       return null;
     }
@@ -55,9 +55,9 @@ class SupabaseService {
   Future<void> signOut() async {
     try {
       await _client.auth.signOut();
-      print('✅ SignOut successful');
+      print(' SignOut successful');
     } catch (e) {
-      print('❌ SignOut error: $e');
+      print(' SignOut error: $e');
       rethrow;
     }
   }
@@ -65,9 +65,9 @@ class SupabaseService {
   Future<void> resetPassword(String email) async {
     try {
       await _client.auth.resetPasswordForEmail(email);
-      print('✅ Reset password email sent to: $email');
+      print(' Reset password email sent to: $email');
     } catch (e) {
-      print('❌ Reset password error: $e');
+      print(' Reset password error: $e');
       _showError('Ошибка сброса пароля: $e');
       rethrow;
     }
@@ -81,10 +81,10 @@ class SupabaseService {
           type: OtpType.email,
           email: user.email!,
         );
-        print('✅ Verification email sent to: ${user.email}');
+        print(' Verification email sent to: ${user.email}');
       }
     } catch (e) {
-      print('❌ Send email verification error: $e');
+      print(' Send email verification error: $e');
       _showError('Ошибка отправки письма: $e');
       rethrow;
     }
@@ -103,7 +103,7 @@ class SupabaseService {
           .select()
           .order('created_at', ascending: false);
 
-      print('✅ Loaded ${response.length} recipes from DB');
+      print(' Loaded ${response.length} recipes from DB');
 
       final List<Recipe> recipes = [];
       for (var data in response) {
@@ -112,7 +112,7 @@ class SupabaseService {
 
       return recipes;
     } catch (e) {
-      print('❌ Get recipes error: $e');
+      print(' Get recipes error: $e');
       _showError('Ошибка загрузки рецептов: $e');
       return [];
     }
@@ -123,7 +123,7 @@ class SupabaseService {
       final user = currentUser;
       if (user == null) throw Exception('User not logged in');
 
-      print('📝 Adding recipe: ${recipe.title}');
+      print(' Adding recipe: ${recipe.title}');
 
       String? imageUrl;
       String? videoUrl;
@@ -163,11 +163,11 @@ class SupabaseService {
       if (recipe.websiteUrl != null) data['website_url'] = recipe.websiteUrl;
 
       final response = await _client.from('recipes').insert(data).select().single();
-      print('✅ Recipe saved: ${response['id']}');
+      print(' Recipe saved: ${response['id']}');
 
       return Recipe.fromSupabase(response);
     } catch (e) {
-      print('❌ Add recipe error: $e');
+      print(' Add recipe error: $e');
       return null;
     }
   }
@@ -177,7 +177,7 @@ class SupabaseService {
       final user = currentUser;
       if (user == null) throw Exception('User not logged in');
 
-      print('📝 Updating recipe: ${recipe.title}');
+      print(' Updating recipe: ${recipe.title}');
 
       String? imageUrl;
       String? videoUrl;
@@ -220,10 +220,10 @@ class SupabaseService {
           .select()
           .single();
 
-      print('✅ Recipe updated');
+      print(' Recipe updated');
       return Recipe.fromSupabase(response);
     } catch (e) {
-      print('❌ Update error: $e');
+      print(' Update error: $e');
       return null;
     }
   }
@@ -231,11 +231,11 @@ class SupabaseService {
   // Delete recipe
   Future<void> deleteRecipe(String recipeId) async {
     try {
-      print('🗑️ Deleting recipe: $recipeId');
+      print(' Deleting recipe: $recipeId');
       await _client.from('recipes').delete().match({'id': recipeId});
-      print('✅ Recipe deleted');
+      print(' Recipe deleted');
     } catch (e) {
-      print('❌ Delete error: $e');
+      print(' Delete error: $e');
       rethrow;
     }
   }
@@ -247,14 +247,14 @@ class SupabaseService {
           .from('recipes')
           .update({'is_favorite': isFavorite})
           .match({'id': recipeId});
-      print('✅ Favorite toggled');
+      print(' Favorite toggled');
     } catch (e) {
-      print('❌ Toggle favorite error: $e');
+      print(' Toggle favorite error: $e');
     }
   }
 
   void _showError(String message) {
-    print('⚠️ Error: $message');
+    print('️ Error: $message');
     if (_mountedContext != null) {
       ScaffoldMessenger.of(_mountedContext!).showSnackBar(
         SnackBar(content: Text(message), backgroundColor: Colors.red),

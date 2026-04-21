@@ -82,7 +82,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _recipes = uniqueMap.values.toList();
       _applyFilters();
     } catch (e) {
-      print('❌ Load error: $e');
+      print(' Load error: $e');
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -147,7 +147,7 @@ class _HomeScreenState extends State<HomeScreen> {
         );
       }
     } catch (e) {
-      print('❌ Delete error: $e');
+      print(' Delete error: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Ошибка удаления: $e'), backgroundColor: Colors.red),

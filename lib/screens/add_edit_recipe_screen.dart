@@ -209,9 +209,9 @@ class _AddEditRecipeScreenState extends State<AddEditRecipeScreen> {
 
       Recipe? savedRecipe;
 
-      print('📝 Saving recipe: ${recipe.title}');
-      print('📝 Recipe type: ${recipe.recipeType}');
-      print('📝 Ingredients: ${ingredients.length}');
+      print(' Saving recipe: ${recipe.title}');
+      print(' Recipe type: ${recipe.recipeType}');
+      print(' Ingredients: ${ingredients.length}');
 
       if (widget.recipe == null) {
         savedRecipe = await _supabaseService.addRecipe(
@@ -242,7 +242,7 @@ class _AddEditRecipeScreenState extends State<AddEditRecipeScreen> {
         throw Exception('Не удалось сохранить рецепт');
       }
     } catch (e) {
-      print('❌ Save recipe error: $e');
+      print(' Save recipe error: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -279,17 +279,17 @@ class _AddEditRecipeScreenState extends State<AddEditRecipeScreen> {
               segments: const [
                 ButtonSegment(
                     value: RecipeType.regular,
-                    label: Text('📖 Обычный'),
+                    label: Text(' Обычный'),
                     icon: Icon(Icons.menu_book)
                 ),
                 ButtonSegment(
                     value: RecipeType.video,
-                    label: Text('🎬 Видео'),
+                    label: Text(' Видео'),
                     icon: Icon(Icons.videocam)
                 ),
                 ButtonSegment(
                     value: RecipeType.link,
-                    label: Text('🔗 Ссылка'),
+                    label: Text(' Ссылка'),
                     icon: Icon(Icons.link)
                 ),
               ],

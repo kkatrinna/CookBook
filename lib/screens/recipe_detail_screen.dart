@@ -66,9 +66,9 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
         setState(() {
           _isVideoInitialized = true;
         });
-        print('✅ Video initialized');
+        print(' Video initialized');
       } catch (e) {
-        print('❌ Error initializing video: $e');
+        print(' Error initializing video: $e');
         setState(() {
           _isVideoInitialized = false;
         });
